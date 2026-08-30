@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Japan Adventure!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#FF6FA5;
+    --coral:#FF6B4A;
+    --teal:#2FA98C;
+    --sky:#4EC5F1;
+    --gold:#FFB544;
+    --purple:#8C6CE7;
+    --cream:#FFF8ED;
+    --ink:#3A2E2A;
+    --line:#3A2E2A;
+    --accent: var(--coral);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Nunito', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.5;
+    overflow-x:hidden;
+    padding-bottom:20px;
+  }
+  h1,h2,h3,.mascot-bubble p{ font-family:'Baloo 2', sans-serif; }
+  button{ font-family:'Baloo 2', sans-serif; cursor:pointer; border:none; }
+  img,svg{ display:block; max-width:100%; }
+
+  /* ---------- ambient falling sakura (decorative) ---------- */
+  #ambientSakura{ position:fixed; inset:0; pointer-events:none; z-index:5; overflow:hidden; }
+  .petal{ position:absolute; top:-30px; font-size:1.4rem; opacity:.8; animation:fall linear forwards; }
+  @keyframes fall{
+    to{ transform:translateY(110vh) rotate(360deg); opacity:.2; }
+  }
+
+  /* ---------- confetti ---------- */
+  #confettiLayer{ position:fixed; inset:0; pointer-events:none; z-index:999; overflow:hidden; }
+  .confetti-piece{ position:absolute; top:-20px; width:10px; height:16px; border-radius:3px; animation:confettiFall 1.6s ease-in forwards; }
+  @keyframes confettiFall{
+    to{ transform:translateY(100vh) rotate(540deg); opacity:0; }
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:900;
+    background:var(--purple);
+    display:flex; align-items:center; gap:4px;
+    padding:8px 10px;
+    overflow-x:auto; scrollbar-width:none;
+    box-shadow:0 3px 0 rgba(0,0,0,.15);
+  }
+  .topbar::-webkit-scrollbar{display:none;}
+  .tab-btn{
+    flex:0 0 auto;
+    background:rgba(255,255,255,.15);
+    color:#fff;
+    font-size:.95rem; font-weight:700;
+    padding:8px 14px; border-radius:20px;
+    white-space:nowrap;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .tab-btn:hover, .tab-btn:active{ background:rgba(255,255,255,.32); transform:translateY(-2px) scale(1.04); }
+  .passport-badge{
+    margin-left:auto; flex:0 0 auto;
+    background:var(--gold); color:var(--ink);
+    font-weight:800; font-size:.95rem;
+    padding:8px 14px; border-radius:20px;
+    border:2px solid var(--ink);
+    display:flex; align-items:center; gap:6px;
+    transition:transform .15s ease;
+  }
+  .passport-badge:hover{ transform:translateY(-2px) scale(1.05) rotate(-2deg); }
+
+  /* ---------- generic section shell ---------- */
+  section{ position:relative; padding:70px 18px; }
+  .wrap{ max-width:900px; margin:0 auto; }
+  .sec-head{ text-align:center; margin-bottom:40px; }
+  .sec-title{ font-size:clamp(1.8rem,6vw,2.7rem); font-weight:800; color:var(--accent); text-shadow:2px 2px 0 rgba(0,0,0,.08); }
+  .sec-sub{ max-width:560px; margin:12px auto 0; font-size:1.05rem; color:var(--ink); opacity:.85; }
+
+  /* ---------- mascot & speech bubble ---------- */
+  .mascot-row{ display:flex; align-items:flex-end; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:30px; }
+  .mascot{ width:110px; flex:0 0 auto; }
+  .mascot .wave-arm{ transform-origin:118px 108px; animation:wave 1.8s ease-in-out infinite; }
+  @keyframes wave{ 0%,100%{ transform:rotate(0deg);} 50%{ transform:rotate(-28deg);} }
+  .mascot-bubble{
+    position:relative;
+    background:#fff; border:3px solid var(--ink); border-radius:20px;
+    padding:14px 18px; max-width:360px;
+    box-shadow:4px 4px 0 rgba(0,0,0,.12);
+  }
+  .mascot-bubble p{ font-size:1.02rem; font-weight:700; }
+  .mascot-bubble::before{
+    content:""; position:absolute; left:-14px; bottom:18px;
+    border:10px solid transparent; border-right-color:var(--ink);
+  }
+  .mascot-bubble::after{
+    content:""; position:absolute; left:-10px; bottom:19px;
+    border:9px solid transparent; border-right-color:#fff;
+  }
+
+  /* ---------- cover ---------- */
+  .cover{
+    min-height:92vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(255,180,68,.35), transparent 40%),
+      radial-gradient(circle at 85% 15%, rgba(78,197,241,.35), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(255,111,165,.35), transparent 45%),
+      var(--cream);
+  }
+  .cover .mascot{ width:170px; margin-bottom:6px; }
+  .cover-title{
+    font-size:clamp(2.4rem,9vw,4.4rem); font-weight:800; color:var(--coral);
+    text-shadow:3px 3px 0 var(--gold);
+    margin:10px 0 6px;
+  }
+  .cover-sub{ font-size:1.1rem; font-weight:700; color:var(--ink); max-width:480px; margin:0 auto 30px; }
+  .big-btn{
+    background:var(--teal); color:#fff; font-size:1.25rem; font-weight:800;
+    padding:16px 34px; border-radius:50px; border:3px solid var(--ink);
+    box-shadow:4px 5px 0 rgba(0,0,0,.2);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .big-btn:hover{ transform:translateY(-3px) scale(1.04); box-shadow:5px 7px 0 rgba(0,0,0,.22); }
+  .big-btn:active{ transform:translateY(1px) scale(.98); box-shadow:2px 2px 0 rgba(0,0,0,.2); }
+
+  /* ---------- map ---------- */
+  .map-section{ background:#fff; }
+  .route-svg{ width:100%; max-width:760px; margin:0 auto; display:block; }
+  .stop-btn{ cursor:pointer; }
+  .stop-btn circle.pin{ transition:transform .2s ease; transform-box:fill-box; transform-origin:center; }
+  .stop-btn:hover circle.pin{ transform:scale(1.15); }
+  .route-dash{ stroke-dasharray:10 10; animation:dashMove 2.4s linear infinite; }
+  @keyframes dashMove{ to{ stroke-dashoffset:-40; } }
+
+  /* ---------- city sections ---------- */
+  .city-banner{ width:100%; max-width:440px; margin:0 auto 10px; }
+  .theme-osaka{ --accent: var(--coral); background:#FFF3EC; }
+  .theme-hakone{ --accent: var(--teal); background:#EAFBF6; }
+  .theme-tokyo{ --accent: var(--pink); background:#FFF0F6; }
+  .theme-kyoto{ --accent: var(--gold); background:#FFF8E8; }
+
+  .day-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:26px; margin-top:20px; }
+
+  /* ---------- flip card ---------- */
+  .flip-card{ perspective:1200px; height:330px; }
+  .flip-inner{
+    position:relative; width:100%; height:100%; text-align:left;
+    transition:transform .6s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d;
+  }
+  .flip-card.flipped .flip-inner{ transform:rotateY(180deg); }
+  .flip-front, .flip-back{
+    position:absolute; inset:0; backface-visibility:hidden;
+    border-radius:22px; border:3px solid var(--ink);
+    padding:20px; display:flex; flex-direction:column;
+    box-shadow:4px 5px 0 rgba(0,0,0,.15);
+  }
+  .flip-front{
+    background:#fff; align-items:center; justify-content:center; text-align:center; cursor:pointer;
+  }
+  .flip-front .emoji{ font-size:3.4rem; margin-bottom:8px; }
+  .flip-front .daynum{ font-size:.8rem; font-weight:800; color:var(--accent); letter-spacing:.08em; text-transform:uppercase; }
+  .flip-front .title{ font-size:1.25rem; font-weight:800; margin-top:4px; }
+  .flip-front .hint{ margin-top:14px; font-size:.8rem; font-weight:700; color:#8a8178; }
+
+  .flip-back{
+    background:var(--accent); color:#fff; transform:rotateY(180deg); cursor:pointer;
+    overflow-y:auto;
+  }
+  .flip-back h4{ font-size:1.05rem; font-weight:800; margin-bottom:8px; }
+  .flip-back p{ font-size:.92rem; font-weight:600; margin-bottom:8px; }
+  .flip-back .fact{ background:rgba(255,255,255,.2); border-radius:10px; padding:8px 10px; font-size:.82rem; font-weight:700; margin-top:auto; }
+  .stamp-btn{
+    margin-top:10px; align-self:flex-start;
+    background:#fff; color:var(--accent); font-weight:800; font-size:.85rem;
+    padding:9px 16px; border-radius:30px; border:2px solid var(--ink);
+  }
+  .stamp-btn.collected{ background:var(--gold); color:var(--ink); }
+  .stamp-btn:active{ transform:scale(.96); }
+
+  /* ---------- stay note ---------- */
+  .stay-note{
+    max-width:600px; margin:0 auto 30px; background:#fff; border:2px dashed var(--accent);
+    border-radius:16px; padding:14px 18px; font-size:.92rem; font-weight:700; text-align:center;
+  }
+
+  /* ---------- passport ---------- */
+  .passport-section{ background:var(--purple); color:#fff; }
+  .passport-section .sec-title{ color:var(--gold); }
+  .progress-wrap{ max-width:520px; margin:0 auto 34px; }
+  .progress-track{ background:rgba(255,255,255,.25); border-radius:20px; height:22px; overflow:hidden; border:2px solid #fff; }
+  .progress-fill{ height:100%; background:var(--gold); width:0%; transition:width .4s ease; border-radius:20px; }
+  .progress-label{ text-align:center; margin-top:8px; font-weight:800; }
+
+  .stamp-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(70px,1fr)); gap:12px; max-width:640px; margin:0 auto 36px; }
+  .stamp-slot{
+    aspect-ratio:1; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem; background:rgba(255,255,255,.12); border:3px dashed rgba(255,255,255,.4);
+  }
+  .stamp-slot.filled{
+    background:var(--gold); border:3px solid #fff; color:var(--ink);
+    animation:pop .4s ease;
+  }
+  @keyframes pop{ 0%{ transform:scale(.3); } 60%{ transform:scale(1.15); } 100%{ transform:scale(1); } }
+
+  .name-row{ max-width:420px; margin:0 auto 30px; text-align:center; }
+  .name-row input{
+    font-family:'Baloo 2', sans-serif; font-size:1.1rem; font-weight:700;
+    padding:10px 16px; border-radius:14px; border:none; width:100%;
+    text-align:center;
+  }
+  .name-row label{ display:block; margin-bottom:8px; font-weight:800; }
+
+  .certificate{
+    display:none; max-width:520px; margin:0 auto; background:#fff; color:var(--ink);
+    border:4px double var(--gold); border-radius:18px; padding:30px 26px; text-align:center;
+  }
+  .certificate.show{ display:block; animation:pop .5s ease; }
+  .certificate h3{ color:var(--coral); font-size:1.5rem; margin-bottom:10px; }
+  .certificate .cert-name{ font-size:1.6rem; font-weight:800; color:var(--purple); margin:12px 0; }
+  .print-btn{ margin-top:16px; background:var(--teal); color:#fff; font-weight:800; padding:10px 22px; border-radius:30px; }
+
+  /* ---------- quiz ---------- */
+  .quiz-section{ background:#fff; }
+  .quiz-box{ max-width:560px; margin:0 auto; background:var(--cream); border:3px solid var(--ink); border-radius:22px; padding:26px; box-shadow:4px 5px 0 rgba(0,0,0,.12); }
+  .quiz-progress{ font-weight:800; color:var(--purple); margin-bottom:10px; text-align:center; }
+  .quiz-question{ font-size:1.2rem; font-weight:800; text-align:center; margin-bottom:20px; }
+  .quiz-options{ display:grid; gap:12px; }
+  .quiz-opt{
+    background:#fff; border:3px solid var(--ink); border-radius:16px; padding:12px 16px;
+    font-size:1rem; font-weight:700; text-align:left; transition:transform .12s ease;
+  }
+  .quiz-opt:hover{ transform:translateX(4px); }
+  .quiz-opt.correct{ background:#B8F1D0; border-color:#1f9b57; }
+  .quiz-opt.wrong{ background:#FFC9C0; border-color:#c0392b; }
+  .quiz-feedback{ margin-top:16px; text-align:center; font-weight:800; min-height:1.4em; }
+  .quiz-next{ display:block; margin:18px auto 0; background:var(--purple); color:#fff; font-weight:800; padding:10px 24px; border-radius:30px; }
+  .quiz-result{ display:none; text-align:center; }
+  .quiz-result.show{ display:block; }
+  .quiz-result .score{ font-size:2.4rem; font-weight:800; color:var(--coral); margin:10px 0; }
+  .quiz-restart{ background:var(--gold); color:var(--ink); font-weight:800; padding:10px 24px; border-radius:30px; margin-top:10px; }
+
+  /* ---------- sakura game ---------- */
+  .game-section{ background:linear-gradient(180deg,#FFE9F2,#FFF8ED); }
+  .game-panel{ max-width:640px; margin:0 auto; text-align:center; }
+  .game-stats{ display:flex; justify-content:center; gap:28px; font-weight:800; margin-bottom:14px; font-size:1.05rem; }
+  .game-area{
+    position:relative; height:400px; background:#fff; border:3px solid var(--ink); border-radius:22px;
+    overflow:hidden; box-shadow:4px 5px 0 rgba(0,0,0,.12);
+  }
+  .game-petal{
+    position:absolute; top:-40px; font-size:2rem; background:none; padding:0;
+    animation:gameFall linear forwards;
+  }
+  @keyframes gameFall{ to{ transform:translateY(430px) rotate(300deg); } }
+  .game-start{ margin-top:16px; }
+  .game-msg{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px; background:rgba(255,255,255,.92); text-align:center; padding:20px; }
+
+  footer.outro{
+    text-align:center; padding:60px 20px 40px; background:var(--ink); color:#fff;
+  }
+  footer.outro .mascot{ width:110px; margin:0 auto 14px; }
+  footer.outro p{ max-width:420px; margin:0 auto; font-weight:700; }
+
+  @media (max-width:640px){
+    .flip-card{ height:360px; }
+    .mascot-bubble{ max-width:280px; }
+  }
+  @media print{
+    .topbar, #ambientSakura, footer.outro, section:not(#passport){ display:none !important; }
+    #passport{ background:#fff; color:#000; padding:0; }
+    .passport-section .sec-title{ color:#000; }
+    .stamp-grid, .progress-wrap, .name-row, .sec-head, .mascot-row{ display:none !important; }
+    .certificate{ display:block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="ambientSakura"></div>
+<div id="confettiLayer"></div>
+
+<header class="topbar" id="topbar">
+  <button class="tab-btn" data-scroll="cover">🏠 Home</button>
+  <button class="tab-btn" data-scroll="map">🗺️ Map</button>
+  <button class="tab-btn" data-scroll="osaka">🏯 Osaka</button>
+  <button class="tab-btn" data-scroll="hakone">♨️ Hakone</button>
+  <button class="tab-btn" data-scroll="tokyo">🗼 Tokyo</button>
+  <button class="tab-btn" data-scroll="kyoto">⛩️ Kyoto &amp; Nara</button>
+  <button class="tab-btn" data-scroll="quiz">🧠 Quiz</button>
+  <button class="tab-btn" data-scroll="play">🌸 Play!</button>
+  <button class="passport-badge" data-scroll="passport">🎒 <span id="stampCount">0</span>/14</button>
+</header>
+
+<!-- ===================== MASCOT SYMBOL ===================== -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="tanuki" viewBox="0 0 200 200">
+    <ellipse cx="100" cy="150" rx="55" ry="18" fill="#000" opacity=".08"/>
+    <ellipse cx="100" cy="115" rx="62" ry="58" fill="#B5793D"/>
+    <ellipse cx="100" cy="130" rx="40" ry="34" fill="#FFF3E2"/>
+    <circle cx="58" cy="62" r="20" fill="#B5793D"/>
+    <circle cx="142" cy="62" r="20" fill="#B5793D"/>
+    <circle cx="58" cy="66" r="10" fill="#5B3A1E"/>
+    <circle cx="142" cy="66" r="10" fill="#5B3A1E"/>
+    <circle cx="100" cy="95" r="46" fill="#D8A15B"/>
+    <ellipse cx="100" cy="112" rx="26" ry="20" fill="#3A2E2A"/>
+    <ellipse cx="82" cy="85" rx="12" ry="15" fill="#fff"/>
+    <ellipse cx="118" cy="85" rx="12" ry="15" fill="#fff"/>
+    <circle cx="84" cy="90" r="6" fill="#3A2E2A"/>
+    <circle cx="120" cy="90" r="6" fill="#3A2E2A"/>
+    <circle cx="70" cy="100" r="7" fill="#FF9E9E" opacity=".7"/>
+    <circle cx="130" cy="100" r="7" fill="#FF9E9E" opacity=".7"/>
+    <ellipse cx="100" cy="103" rx="6" ry="4" fill="#2A1E1A"/>
+    <path d="M60 175 Q100 195 140 175 L140 150 Q100 160 60 150 Z" fill="#D64545"/>
+    <path d="M62 150 Q100 162 138 150 L138 142 Q100 152 62 142 Z" fill="#B23333"/>
+    <g class="wave-arm">
+      <ellipse cx="132" cy="130" rx="12" ry="22" fill="#B5793D"/>
+    </g>
+    <ellipse cx="68" cy="132" rx="12" ry="22" fill="#B5793D"/>
+    <ellipse cx="80" cy="55" rx="10" ry="6" fill="#5FA85E" transform="rotate(-20 80 55)"/>
+  </symbol>
+</svg>
+
+<!-- ===================== COVER ===================== -->
+<section id="cover" class="cover">
+  <svg class="mascot" viewBox="0 0 200 200"><use href="#tanuki"/></svg>
+  <h1 class="cover-title">My Japan<br>Adventure!</h1>
+  <p class="cover-sub">Hi, I'm Tanu-chan the travel tanuki! 🍁 Come with me, Mom &amp; Dad on a 14-day trip full of castles, bullet trains, bowing deer, and a whole lot of yummy snacks. Ready?</p>
+  <button class="big-btn" data-scroll="map">Let's Go! 🚀</button>
+</section>
+
+<!-- ===================== MAP ===================== -->
+<section id="map" class="map-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title">Our Big Trip Map</div>
+      <p class="sec-sub">Tap a stop to jump straight there! We travel in one big loop, all by speedy trains. 🚄</p>
+    </div>
+    <svg class="route-svg" viewBox="0 0 760 260">
+      <path class="route-dash" d="M90 210 C 200 60, 320 240, 420 100 S 620 40, 680 130" fill="none" stroke="#8C6CE7" stroke-width="5" stroke-linecap="round"/>
+      <g class="stop-btn" data-scroll="osaka">
+        <circle class="pin" cx="90" cy="210" r="30" fill="#FF6B4A" stroke="#3A2E2A" stroke-width="3"/>
+        <text x="90" y="219" text-anchor="middle" font-size="26">🏯</text>
+        <text x="90" y="252" text-anchor="middle" font-size="14" font-weight="800" fill="#3A2E2A">Osaka</text>
+      </g>
+      <g class="stop-btn" data-scroll="hakone">
+        <circle class="pin" cx="420" cy="100" r="30" fill="#2FA98C" stroke="#3A2E2A" stroke-width="3"/>
+        <text x="420" y="109" text-anchor="middle" font-size="26">♨️</text>
+        <text x="420" y="72" text-anchor="middle" font-size="14" font-weight="800" fill="#3A2E2A">Hakone</text>
+      </g>
+      <g class="stop-btn" data-scroll="tokyo">
+        <circle class="pin" cx="600" cy="60" r="30" fill="#FF6FA5" stroke="#3A2E2A" stroke-width="3"/>
+        <text x="600" y="69" text-anchor="middle" font-size="26">🗼</text>
+        <text x="600" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#3A2E2A">Tokyo</text>
+      </g>
+      <g class="stop-btn" data-scroll="kyoto">
+        <circle class="pin" cx="680" cy="130" r="30" fill="#FFB544" stroke="#3A2E2A" stroke-width="3"/>
+        <text x="680" y="139" text-anchor="middle" font-size="26">⛩️</text>
+        <text x="680" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#3A2E2A">Kyoto</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ===================== OSAKA ===================== -->
+<section id="osaka" class="theme-osaka">
+  <div class="wrap">
+    <svg class="city-banner" viewBox="0 0 300 130">
+      <rect x="0" y="105" width="300" height="25" fill="#8BC48A"/>
+      <rect x="120" y="55" width="60" height="55" fill="#D8D8D8" stroke="#3A2E2A" stroke-width="2"/>
+      <path d="M110 55 L150 25 L190 55 Z" fill="#4A6FA5" stroke="#3A2E2A" stroke-width="2"/>
+      <rect x="130" y="30" width="40" height="30" fill="#4A6FA5" stroke="#3A2E2A" stroke-width="2"/>
+      <path d="M120 30 L150 10 L180 30 Z" fill="#D64545" stroke="#3A2E2A" stroke-width="2"/>
+      <circle cx="150" cy="16" r="4" fill="#FFB544"/>
+      <circle cx="55" cy="45" r="16" fill="#FFC0DA"/>
+      <circle cx="245" cy="60" r="20" fill="#FFC0DA"/>
+      <circle cx="30" cy="80" r="12" fill="#FFC0DA"/>
+      <text x="255" y="115" font-size="26">🦀</text>
+    </svg>
+    <div class="sec-head">
+      <div class="sec-title">Osaka 🏯</div>
+      <p class="sec-sub">Day 1–2 · Our trip begins with a big castle and an even bigger theme park!</p>
+    </div>
+    <div class="mascot-row">
+      <svg class="mascot" viewBox="0 0 200 200"><use href="#tanuki"/></svg>
+      <div class="mascot-bubble"><p>We land in Osaka first — home of a giant castle and a whole world of Mario!</p></div>
+    </div>
+    <div class="stay-note">🛏️ We sleep in Osaka for 2 nights, right in the middle of the city, so everything is a short train ride away.</div>
+    <div class="day-grid">
+
+      <div class="flip-card" data-day="1">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 1</div>
+            <div class="emoji">🛬🏯</div>
+            <div class="title">Konnichiwa, Japan!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Konnichiwa, Japan!</h4>
+            <p>We land and ride to our hotel. Then we explore giant Osaka Castle, surrounded by a moat and cherry trees. At night: Dotonbori's glowing signs and our first taste of takoyaki (octopus balls)!</p>
+            <div class="fact">🤓 Fun fact: the giant mechanical crab sign in Dotonbori is so big, three grown-ups could stand inside its claw!</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-day="2">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 2</div>
+            <div class="emoji">🍄🎢</div>
+            <div class="title">Super Nintendo World!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Super Nintendo World!</h4>
+            <p>A whole day at Universal Studios Japan! We wear Power-Up Bands and punch question blocks, race a Mario Kart ride, then visit Harry Potter's wizarding world and the Minions.</p>
+            <div class="fact">🤓 Fun fact: some of the ? blocks make a real "boing" sound and give you coins on your wristband!</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HAKONE ===================== -->
+<section id="hakone" class="theme-hakone">
+  <div class="wrap">
+    <svg class="city-banner" viewBox="0 0 300 130">
+      <rect x="0" y="105" width="300" height="25" fill="#8BC48A"/>
+      <path d="M60 108 L150 20 L240 108 Z" fill="#6FA9E0" stroke="#3A2E2A" stroke-width="2"/>
+      <path d="M120 55 L150 20 L180 55 Z" fill="#fff"/>
+      <ellipse cx="150" cy="112" rx="70" ry="12" fill="#8FD4E8"/>
+      <path d="M130 100 L130 118 M170 100 L170 118 M120 100 L180 100" stroke="#D64545" stroke-width="4" fill="none"/>
+      <circle cx="255" cy="55" r="10" fill="#EDEDED" opacity=".8"/>
+      <circle cx="245" cy="45" r="8" fill="#EDEDED" opacity=".8"/>
+      <text x="40" y="60" font-size="24">☁️</text>
+    </svg>
+    <div class="sec-head">
+      <div class="sec-title">Hakone ♨️</div>
+      <p class="sec-sub">Day 3–4 · Volcano eggs, a pirate ship, and views of Mt Fuji!</p>
+    </div>
+    <div class="mascot-row">
+      <svg class="mascot" viewBox="0 0 200 200"><use href="#tanuki"/></svg>
+      <div class="mascot-bubble"><p>Up in the mountains, watch out — the eggs here turn black!</p></div>
+    </div>
+    <div class="stay-note">🛏️ One cozy night in a traditional ryokan inn, with a warm bath (onsen) we can all share together.</div>
+    <div class="day-grid">
+
+      <div class="flip-card" data-day="3">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 3</div>
+            <div class="emoji">🥚♨️</div>
+            <div class="title">Volcano Eggs!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Volcano Eggs!</h4>
+            <p>Bullet train to the mountains, then a cable car floats us over a steamy, smoky volcano valley. We eat black eggs boiled in hot spring water, then a cozy dinner and a warm bath at our ryokan.</p>
+            <div class="fact">🤓 Fun fact: legend says eating one black egg adds 7 years to your life. Don't eat more than 2 — that's cheating!</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-day="4">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 4</div>
+            <div class="emoji">🏴‍☠️🗻</div>
+            <div class="title">Pirate Ship &amp; Mt Fuji!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Pirate Ship &amp; Mt Fuji!</h4>
+            <p>We sail across Lake Ashi on a real pirate ship and spot a bright red gate floating in the water, with Mt Fuji watching over us. Then a comfy reserved-seat train zooms us straight into Tokyo.</p>
+            <div class="fact">🤓 Fun fact: mornings have the clearest views of Mt Fuji — she likes to hide behind clouds by afternoon!</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TOKYO ===================== -->
+<section id="tokyo" class="theme-tokyo">
+  <div class="wrap">
+    <svg class="city-banner" viewBox="0 0 300 130">
+      <rect x="0" y="105" width="300" height="25" fill="#8BC48A"/>
+      <path d="M140 108 L150 15 L160 108 Z" fill="#E85D8A" stroke="#3A2E2A" stroke-width="2"/>
+      <rect x="136" y="55" width="28" height="8" fill="#E85D8A" stroke="#3A2E2A" stroke-width="1.5"/>
+      <rect x="139" y="80" width="22" height="8" fill="#E85D8A" stroke="#3A2E2A" stroke-width="1.5"/>
+      <circle cx="60" cy="55" r="14" fill="#FFC0DA"/>
+      <circle cx="90" cy="65" r="10" fill="#FFC0DA"/>
+      <circle cx="230" cy="50" r="15" fill="#FFC0DA"/>
+      <circle cx="255" cy="65" r="10" fill="#FFC0DA"/>
+      <path d="M230 108 L245 92 L260 108 Z" fill="#8C6CE7" stroke="#3A2E2A" stroke-width="2"/>
+      <circle cx="245" cy="86" r="4" fill="#FFB544"/>
+    </svg>
+    <div class="sec-head">
+      <div class="sec-title">Tokyo 🗼</div>
+      <p class="sec-sub">Day 5–9 · Splashy art, cool pandas, mountain monkeys, and Disneyland!!</p>
+    </div>
+    <div class="mascot-row">
+      <svg class="mascot" viewBox="0 0 200 200"><use href="#tanuki"/></svg>
+      <div class="mascot-bubble"><p>Five whole days in the biggest city ever — bring your walking shoes!</p></div>
+    </div>
+    <div class="stay-note">🛏️ Six nights in a comfy family suite in Tokyo, with bunk beds just for kids!</div>
+    <div class="day-grid">
+
+      <div class="flip-card" data-day="5">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 5</div>
+            <div class="emoji">🌊🎨</div>
+            <div class="title">Splashy Art Museum!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Splashy Art Museum!</h4>
+            <p>Golden temple gates at Senso-ji, then a river boat shaped like a spaceship, then teamLab Planets — an art museum you explore barefoot, wading through a pond full of glowing koi fish!</p>
+            <div class="fact">🤓 Fun fact: pack spare socks — your feet WILL get splashed in the coolest way possible.</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-day="6">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 6</div>
+            <div class="emoji">🐼🐱</div>
+            <div class="title">Pandas &amp; Cool Cats!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Pandas &amp; Cool Cats!</h4>
+            <p>Ueno Park's zoo pandas in the morning, then Yanaka — an old-timey street full of shop cats and rice cracker stores. Snacks and souvenirs at a bustling street market in the evening.</p>
+            <div class="fact">🤓 Fun fact: Yanaka survived a huge earthquake AND a war without burning down — it's one of Tokyo's oldest neighborhoods.</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-day="7">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 7</div>
+            <div class="emoji">🌳🚦</div>
+            <div class="title">Shrine in the Forest!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Shrine in the Forest!</h4>
+            <p>A giant, peaceful forest shrine hiding right in the middle of the city. Then crepes and character shops on Takeshita Street, and finally the famous Shibuya Crossing — hundreds of people cross at once!</p>
+            <div class="fact">🤓 Fun fact: up to 3,000 people can cross Shibuya Crossing in a single green light — it's like a real-life video game.</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-day="8">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 8</div>
+            <div class="emoji">🐒⛰️</div>
+            <div class="title">Mountain Monkeys!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Mountain Monkeys!</h4>
+            <p>A cable car lifts us up Mt Takao, past a mountain temple and a little monkey park, all the way to the summit — with a chance of spotting Mt Fuji way off in the distance.</p>
+            <div class="fact">🤓 Fun fact: the cable car does all the hard climbing for you — this is the easiest "big mountain" around!</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-day="9">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 9</div>
+            <div class="emoji">🏰🎉</div>
+            <div class="title">Disneyland!!!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Disneyland!!!</h4>
+            <p>A WHOLE magical day at Tokyo Disneyland! We use the app to line up for the best rides first, meet characters, and — if we still have energy — stay for the nighttime parade and fireworks!</p>
+            <div class="fact">🤓 Fun fact: Tokyo Disneyland is the more classic, kid-favorite of Tokyo's two Disney parks — pure castle magic.</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== KYOTO & NARA ===================== -->
+<section id="kyoto" class="theme-kyoto">
+  <div class="wrap">
+    <svg class="city-banner" viewBox="0 0 300 130">
+      <rect x="0" y="105" width="300" height="25" fill="#8BC48A"/>
+      <g stroke="#3A2E2A" stroke-width="2">
+        <rect x="90" y="30" width="16" height="90" fill="#FFB544"/>
+        <rect x="130" y="30" width="16" height="90" fill="#FFB544"/>
+        <rect x="82" y="30" width="72" height="12" fill="#FF6B4A"/>
+        <rect x="82" y="55" width="72" height="10" fill="#FF6B4A"/>
+      </g>
+      <ellipse cx="230" cy="105" rx="16" ry="26" fill="#5FA85E"/>
+      <ellipse cx="255" cy="110" rx="14" ry="22" fill="#4F9650"/>
+      <ellipse cx="245" cy="90" rx="12" ry="18" fill="#6BB86A"/>
+      <circle cx="45" cy="55" r="13" fill="#FFC0DA"/>
+      <circle cx="60" cy="70" r="9" fill="#FFC0DA"/>
+      <text x="45" y="80" font-size="20">🦌</text>
+    </svg>
+    <div class="sec-head">
+      <div class="sec-title">Kyoto &amp; Nara ⛩️</div>
+      <p class="sec-sub">Day 10–14 · Orange gate tunnels, bowing deer, and a magic bamboo forest!</p>
+    </div>
+    <div class="mascot-row">
+      <svg class="mascot" viewBox="0 0 200 200"><use href="#tanuki"/></svg>
+      <div class="mascot-bubble"><p>My favorite part! Bring extra crackers — the deer expect snacks here.</p></div>
+    </div>
+    <div class="stay-note">🛏️ Three nights near Kyoto Station, then two nights in a traditional ryokan close to all the old temples.</div>
+    <div class="day-grid">
+
+      <div class="flip-card" data-day="10">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 10</div>
+            <div class="emoji">⛩️🧡</div>
+            <div class="title">Orange Tunnel of Gates!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Orange Tunnel of Gates!</h4>
+            <p>Bullet train to Kyoto, then straight to Fushimi Inari — thousands of bright orange gates climbing up a mountain, like walking through a tunnel made of gates! Dinner at Kyoto's busy food-stall market.</p>
+            <div class="fact">🤓 Fun fact: you don't have to climb all the way up — the first 20 minutes already look like a movie.</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-day="11">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 11</div>
+            <div class="emoji">🦌🍘</div>
+            <div class="title">Bowing Deer!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Bowing Deer!</h4>
+            <p>A whole park full of friendly, free-roaming deer that actually bow when they want a cracker! Then a temple with a Buddha statue so enormous, you can crawl through a hole in one of its pillars for good luck.</p>
+            <div class="fact">🤓 Fun fact: over 1,000 deer live in Nara Park, and they've been protected there for centuries.</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-day="12">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 12</div>
+            <div class="emoji">🏮🍵</div>
+            <div class="title">Lantern Streets!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Lantern Streets!</h4>
+            <p>An early visit to a temple built on giant wooden stilts, then wandering lantern-lit lanes full of little shops. In the afternoon, a peaceful walk along a canal lined with cherry blossom trees.</p>
+            <div class="fact">🤓 Fun fact: not a single nail was used to build that temple's wooden stage — just clever wood joints!</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-day="13">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 13</div>
+            <div class="emoji">🎍🐵</div>
+            <div class="title">Whispering Bamboo!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Whispering Bamboo!</h4>
+            <p>A magical forest of giant bamboo, taller than a house, that creaks and whispers in the wind. Then up a mountain to meet WILD monkeys — where they watch YOU from outside a little feeding hut!</p>
+            <div class="fact">🤓 Fun fact: at Monkey Park, it's backwards from a zoo — you're the one inside, and the monkeys are free outside!</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card" data-day="14">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <div class="daynum">Day 14</div>
+            <div class="emoji">🚋⛺</div>
+            <div class="title">Mountain Train Adventure!</div>
+            <div class="hint">Tap to peek! 👆</div>
+          </div>
+          <div class="flip-back">
+            <h4>Mountain Train Adventure!</h4>
+            <p>A cute old-fashioned train climbs into the mountains, then a hike over the top down to a tiny hot spring village. One last warm bath before packing up for the flight home tomorrow.</p>
+            <div class="fact">🤓 Fun fact: this train ride is so scenic, kids usually love it even more than the hike itself!</div>
+            <button class="stamp-btn">🎫 Collect My Stamp!</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PASSPORT ===================== -->
+<section id="passport" class="passport-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title">My Travel Passport 🎒</div>
+      <p class="sec-sub">Flip every day-card and tap "Collect My Stamp!" to fill up your passport.</p>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label"><span id="progressLabel">0 of 14 stamps collected</span></div>
+    </div>
+    <div class="stamp-grid" id="stampGrid"></div>
+    <div class="name-row">
+      <label for="explorerName">What's your name, explorer?</label>
+      <input id="explorerName" type="text" placeholder="Type your name here!" maxlength="30">
+    </div>
+    <div class="certificate" id="certificate">
+      <h3>🎉 Certificate of Awesome Adventuring 🎉</h3>
+      <p>This certifies that</p>
+      <div class="cert-name" id="certName">Explorer</div>
+      <p>collected all 14 stamps and completed a legendary 14-day journey across Japan!</p>
+      <button class="print-btn" id="printBtn">🖨️ Print My Certificate</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUIZ ===================== -->
+<section id="quiz" class="quiz-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title">Japan Quiz Time! 🧠</div>
+      <p class="sec-sub">Were you paying attention? Let's find out!</p>
+    </div>
+    <div class="quiz-box">
+      <div id="quizPlay">
+        <div class="quiz-progress" id="quizProgress">Question 1 of 6</div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <button class="quiz-next" id="quizNext" style="display:none;">Next Question ➡️</button>
+      </div>
+      <div class="quiz-result" id="quizResult">
+        <div class="sec-title" style="font-size:1.6rem;">All Done!</div>
+        <div class="score" id="quizScore"></div>
+        <p id="quizMessage"></p>
+        <button class="quiz-restart" id="quizRestart">🔁 Play Again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SAKURA GAME ===================== -->
+<section id="play" class="game-section">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-title">Catch the Sakura Petals! 🌸</div>
+      <p class="sec-sub">Tap the falling petals before they hit the ground. You've got 20 seconds!</p>
+    </div>
+    <div class="game-panel">
+      <div class="game-stats"><span>⭐ Score: <span id="gameScore">0</span></span><span>⏱️ Time: <span id="gameTime">20</span>s</span></div>
+      <div class="game-area" id="gameArea">
+        <div class="game-msg" id="gameMsg">
+          <div style="font-size:3rem;">🌸</div>
+          <div style="font-weight:800; font-size:1.2rem;">Ready to catch some petals?</div>
+          <button class="big-btn" id="gameStartBtn">Start! 🌸</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="outro">
+  <svg class="mascot" viewBox="0 0 200 200"><use href="#tanuki"/></svg>
+  <p>Thanks for exploring with me! Pack your bags, grab your passport, and I'll see you in Japan! 🌸✈️</p>
+</footer>
+
+<script>
+(function(){
+  var TOTAL_DAYS = 14;
+
+  /* ---------- nav scrolling ---------- */
+  document.querySelectorAll('[data-scroll]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var target = document.getElementById(el.getAttribute('data-scroll'));
+      if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  /* ---------- ambient falling sakura ---------- */
+  var ambient = document.getElementById('ambientSakura');
+  function spawnAmbientPetal(){
+    var p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = Math.random() < 0.5 ? '🌸' : '🌸';
+    p.style.left = (Math.random()*100) + 'vw';
+    var dur = 8 + Math.random()*8;
+    p.style.animationDuration = dur + 's';
+    p.style.fontSize = (0.9 + Math.random()*0.9) + 'rem';
+    ambient.appendChild(p);
+    setTimeout(function(){ p.remove(); }, dur*1000 + 200);
+  }
+  setInterval(spawnAmbientPetal, 1400);
+  for(var i=0;i<5;i++) setTimeout(spawnAmbientPetal, i*300);
+
+  /* ---------- confetti ---------- */
+  var confettiLayer = document.getElementById('confettiLayer');
+  var confettiColors = ['#FF6FA5','#FFB544','#4EC5F1','#2FA98C','#8C6CE7','#FF6B4A'];
+  function burstConfetti(){
+    for(var i=0;i<28;i++){
+      var c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.left = (Math.random()*100) + 'vw';
+      c.style.background = confettiColors[Math.floor(Math.random()*confettiColors.length)];
+      c.style.animationDuration = (1.1 + Math.random()*0.8) + 's';
+      c.style.animationDelay = (Math.random()*0.3) + 's';
+      confettiLayer.appendChild(c);
+      (function(el){ setTimeout(function(){ el.remove(); }, 2200); })(c);
+    }
+  }
+
+  /* ---------- flip cards ---------- */
+  document.querySelectorAll('.flip-front, .flip-back').forEach(function(face){
+    face.addEventListener('click', function(e){
+      if(e.target.closest('.stamp-btn')) return;
+      face.closest('.flip-card').classList.toggle('flipped');
+    });
+  });
+
+  /* ---------- passport / stamps ---------- */
+  var stampGrid = document.getElementById('stampGrid');
+  var stampCountEl = document.getElementById('stampCount');
+  var progressFill = document.getElementById('progressFill');
+  var progressLabel = document.getElementById('progressLabel');
+  var certificate = document.getElementById('certificate');
+  var certName = document.getElementById('certName');
+  var explorerName = document.getElementById('explorerName');
+
+  function loadStamps(){
+    try{ return JSON.parse(localStorage.getItem('japanTripStamps') || '[]'); }catch(e){ return []; }
+  }
+  function saveStamps(arr){
+    try{ localStorage.setItem('japanTripStamps', JSON.stringify(arr)); }catch(e){}
+  }
+  var stamps = loadStamps();
+
+  var dayEmoji = {1:'🛬',2:'🍄',3:'🥚',4:'🏴‍☠️',5:'🌊',6:'🐼',7:'🌳',8:'🐒',9:'🏰',10:'⛩️',11:'🦌',12:'🏮',13:'🎍',14:'🚋'};
+
+  function renderPassport(){
+    stampGrid.innerHTML = '';
+    for(var d=1; d<=TOTAL_DAYS; d++){
+      var slot = document.createElement('div');
+      var got = stamps.indexOf(d) > -1;
+      slot.className = 'stamp-slot' + (got ? ' filled' : '');
+      slot.textContent = got ? dayEmoji[d] : '?';
+      stampGrid.appendChild(slot);
+    }
+    stampCountEl.textContent = stamps.length;
+    var pct = Math.round((stamps.length/TOTAL_DAYS)*100);
+    progressFill.style.width = pct + '%';
+    progressLabel.textContent = stamps.length + ' of ' + TOTAL_DAYS + ' stamps collected';
+
+    document.querySelectorAll('.stamp-btn').forEach(function(btn){
+      var day = parseInt(btn.closest('.flip-card').getAttribute('data-day'), 10);
+      if(stamps.indexOf(day) > -1){
+        btn.textContent = '✅ Stamp Collected!';
+        btn.classList.add('collected');
+      } else {
+        btn.textContent = '🎫 Collect My Stamp!';
+        btn.classList.remove('collected');
+      }
+    });
+
+    if(stamps.length >= TOTAL_DAYS){
+      certificate.classList.add('show');
+    } else {
+      certificate.classList.remove('show');
+    }
+  }
+
+  document.querySelectorAll('.stamp-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var day = parseInt(btn.closest('.flip-card').getAttribute('data-day'), 10);
+      if(stamps.indexOf(day) === -1){
+        stamps.push(day);
+        saveStamps(stamps);
+        burstConfetti();
+        renderPassport();
+        if(stamps.length >= TOTAL_DAYS){
+          setTimeout(function(){
+            burstConfetti();
+            document.getElementById('passport').scrollIntoView({behavior:'smooth'});
+          }, 300);
+        }
+      }
+    });
+  });
+
+  explorerName.addEventListener('input', function(){
+    try{ localStorage.setItem('japanTripName', explorerName.value); }catch(e){}
+    certName.textContent = explorerName.value.trim() || 'Explorer';
+  });
+  try{
+    var savedName = localStorage.getItem('japanTripName') || '';
+    explorerName.value = savedName;
+    certName.textContent = savedName.trim() || 'Explorer';
+  }catch(e){}
+
+  document.getElementById('printBtn').addEventListener('click', function(){
+    window.print();
+  });
+
+  renderPassport();
+
+  /* ---------- quiz ---------- */
+  var quizData = [
+    { q:"What do friendly deer do in Nara Park when they want a cracker?", opts:["Meow","Bow","Fly"], correct:1, funCorrect:"Yes! They really do bow! 🦌", funWrong:"Nope — in Nara, the deer bow for a snack! 🦌" },
+    { q:"What are Hakone's famous black eggs boiled in?", opts:["Hot spring water","Chocolate","Volcano lava"], correct:0, funCorrect:"Yum, that's right! ♨️🥚", funWrong:"Close! They're boiled in hot spring water. ♨️🥚" },
+    { q:"What do you wear at Super Nintendo World to hit question blocks?", opts:["Magic gloves","Roller skates","Power-Up Bands"], correct:2, funCorrect:"Boing! You got it! 🍄", funWrong:"Almost — it's a Power-Up Band on your wrist! 🍄" },
+    { q:"At teamLab Planets, what do you walk through barefoot?", opts:["A ball pit","A pond of glowing koi fish","A pit of LEGOs"], correct:1, funCorrect:"Splish splash, correct! 🌊🐟", funWrong:"It's actually a pond full of glowing koi fish! 🌊🐟" },
+    { q:"About how many orange torii gates are at Fushimi Inari?", opts:["Three", "Ten", "Thousands"], correct:2, funCorrect:"So many gates, so right! ⛩️", funWrong:"There are actually thousands of them! ⛩️" },
+    { q:"At Iwatayama Monkey Park, who is inside the little hut?", opts:["The monkeys","The people","Nobody"], correct:1, funCorrect:"Backwards from a zoo — nice! 🐵", funWrong:"Trick question — the PEOPLE go inside, monkeys roam free outside! 🐵" }
+  ];
+  var quizIndex = 0, quizScore = 0, answered = false;
+  var quizQuestion = document.getElementById('quizQuestion');
+  var quizOptions = document.getElementById('quizOptions');
+  var quizFeedback = document.getElementById('quizFeedback');
+  var quizNext = document.getElementById('quizNext');
+  var quizProgress = document.getElementById('quizProgress');
+  var quizPlay = document.getElementById('quizPlay');
+  var quizResult = document.getElementById('quizResult');
+
+  function renderQuiz(){
+    answered = false;
+    var item = quizData[quizIndex];
+    quizProgress.textContent = 'Question ' + (quizIndex+1) + ' of ' + quizData.length;
+    quizQuestion.textContent = item.q;
+    quizFeedback.textContent = '';
+    quizNext.style.display = 'none';
+    quizOptions.innerHTML = '';
+    item.opts.forEach(function(opt, idx){
+      var b = document.createElement('button');
+      b.className = 'quiz-opt';
+      b.textContent = opt;
+      b.addEventListener('click', function(){
+        if(answered) return;
+        answered = true;
+        var buttons = quizOptions.querySelectorAll('.quiz-opt');
+        buttons[item.correct].classList.add('correct');
+        if(idx === item.correct){
+          quizScore++;
+          quizFeedback.textContent = item.funCorrect;
+          burstConfetti();
+        } else {
+          b.classList.add('wrong');
+          quizFeedback.textContent = item.funWrong;
+        }
+        quizNext.style.display = 'inline-block';
+      });
+      quizOptions.appendChild(b);
+    });
+  }
+
+  quizNext.addEventListener('click', function(){
+    quizIndex++;
+    if(quizIndex >= quizData.length){
+      quizPlay.style.display = 'none';
+      quizResult.classList.add('show');
+      document.getElementById('quizScore').textContent = quizScore + ' / ' + quizData.length;
+      var msg = quizScore === quizData.length ? "PERFECT SCORE! You're basically a Japan expert! 🏆" :
+                quizScore >= quizData.length/2 ? "Great job! You were really paying attention! 🎉" :
+                "Nice try! Read back through the trip and try again! 🌸";
+      document.getElementById('quizMessage').textContent = msg;
+      if(quizScore === quizData.length) burstConfetti();
+    } else {
+      renderQuiz();
+    }
+  });
+
+  document.getElementById('quizRestart').addEventListener('click', function(){
+    quizIndex = 0; quizScore = 0;
+    quizPlay.style.display = 'block';
+    quizResult.classList.remove('show');
+    renderQuiz();
+  });
+
+  renderQuiz();
+
+  /* ---------- sakura catch game ---------- */
+  var gameArea = document.getElementById('gameArea');
+  var gameMsg = document.getElementById('gameMsg');
+  var gameScoreEl = document.getElementById('gameScore');
+  var gameTimeEl = document.getElementById('gameTime');
+  var gameStartBtn = document.getElementById('gameStartBtn');
+  var gameScore = 0, gameTime = 20, gameSpawnTimer = null, gameCountdownTimer = null;
+
+  function spawnGamePetal(){
+    var petal = document.createElement('button');
+    petal.className = 'game-petal';
+    petal.textContent = ['🌸','🌸','🌺'][Math.floor(Math.random()*3)];
+    var areaWidth = gameArea.clientWidth;
+    petal.style.left = Math.max(10, Math.random()*(areaWidth-40)) + 'px';
+    var dur = 2.6 + Math.random()*2;
+    petal.style.animationDuration = dur + 's';
+    petal.addEventListener('click', function(){
+      gameScore++;
+      gameScoreEl.textContent = gameScore;
+      petal.textContent = '✨';
+      petal.style.animation = 'none';
+      petal.style.transition = 'opacity .3s ease, transform .3s ease';
+      petal.style.transform = 'scale(1.6)';
+      petal.style.opacity = '0';
+      setTimeout(function(){ petal.remove(); }, 300);
+    });
+    petal.addEventListener('animationend', function(){ petal.remove(); });
+    gameArea.appendChild(petal);
+  }
+
+  function startGame(){
+    gameScore = 0; gameTime = 20;
+    gameScoreEl.textContent = gameScore;
+    gameTimeEl.textContent = gameTime;
+    gameMsg.style.display = 'none';
+    gameSpawnTimer = setInterval(spawnGamePetal, 550);
+    gameCountdownTimer = setInterval(function(){
+      gameTime--;
+      gameTimeEl.textContent = gameTime;
+      if(gameTime <= 0) endGame();
+    }, 1000);
+  }
+
+  function endGame(){
+    clearInterval(gameSpawnTimer);
+    clearInterval(gameCountdownTimer);
+    gameArea.querySelectorAll('.game-petal').forEach(function(p){ p.remove(); });
+    var msg = gameScore >= 20 ? "WOW, petal master! 🌸🏆" : gameScore >= 10 ? "Great catching! 🌸" : "Nice try — play again! 🌸";
+    gameMsg.innerHTML = '<div style="font-size:2.4rem;">🌸</div><div style="font-weight:800; font-size:1.2rem;">' + msg + '</div><div style="font-weight:700;">You caught ' + gameScore + ' petals!</div>';
+    var again = document.createElement('button');
+    again.className = 'big-btn';
+    again.textContent = 'Play Again! 🌸';
+    again.addEventListener('click', startGame);
+    gameMsg.appendChild(again);
+    gameMsg.style.display = 'flex';
+    if(gameScore >= 15) burstConfetti();
+  }
+
+  gameStartBtn.addEventListener('click', startGame);
+
+  /* ---------- active tab highlight (light touch) ---------- */
+  var sections = ['cover','map','osaka','hakone','tokyo','kyoto','passport','quiz','play'].map(function(id){ return document.getElementById(id); });
+  var tabButtons = document.querySelectorAll('.tab-btn');
+  window.addEventListener('scroll', function(){
+    var current = sections[0];
+    sections.forEach(function(s){ if(s && s.getBoundingClientRect().top - 100 <= 0) current = s; });
+    tabButtons.forEach(function(btn){
+      btn.style.background = (btn.getAttribute('data-scroll') === (current && current.id)) ? 'rgba(255,255,255,.35)' : 'rgba(255,255,255,.15)';
+    });
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
